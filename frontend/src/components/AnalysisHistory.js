@@ -8,22 +8,14 @@ function AnalysisHistory({
   formatPercentage,
 }) {
   return (
-    <section className="history-card panel">
-      <div className="panel-heading history-heading">
-        <div>
-          <span className="section-label">
-            Recent Analysis
-          </span>
-
-          <h2>
-            Local analysis history
-          </h2>
-
-          <p>
-            Stored only in this browser using
-            localStorage.
-          </p>
-        </div>
+    <section id="history">
+      <div className="history-heading">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5v6h6M3 11a9 9 0 1 1 2 7M12 7v6l4 2"/>
+          </svg>
+          Recent analyses
+        </h2>
 
         {recentAnalyses.length > 0 && (
           <button
@@ -36,10 +28,10 @@ function AnalysisHistory({
         )}
       </div>
 
+      <p>History is saved only in this browser.</p>
       {recentAnalyses.length === 0 ? (
         <div className="empty-history">
-          No analyses yet. Completed predictions
-          will appear here.
+          Your recent analyses will appear here.
         </div>
       ) : (
         <div className="history-list">

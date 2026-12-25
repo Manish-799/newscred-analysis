@@ -1,3 +1,4 @@
+import news from "./news.svg";
 import React, {
   useEffect,
   useState,
@@ -238,49 +239,35 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="hero">
-        <div className="hero-content">
-          <div className="brand-row">
-            <div className="brand-mark">
-              NC
-            </div>
-
-            <span className="brand-name">
-              NewsCred
-            </span>
-          </div>
-
-          <div className="hero-copy">
-            <span className="eyebrow">
-              NLP Classification System
-            </span>
-
-            <h1>
-              News Credibility
-              <span> Analysis</span>
-            </h1>
-
-            <p>
-              Analyse linguistic patterns in news
-              articles using TF-IDF and an
-              explainable Logistic Regression
-              classifier.
-            </p>
-          </div>
-
-          <div className="hero-model-status">
-            <span className="status-dot" />
-
-            {modelInfoLoading
-              ? "Loading model"
-              : modelInfo
-                ? "Model online"
-                : "Model information unavailable"}
-          </div>
+      <header id="analysis">
+        <div className="masthead">
+          <a className="brand" href="#analysis">
+            <img src={process.env.PUBLIC_URL + "/mark.svg"} alt="" width="38" height="38" />
+            NewsCred
+          </a>
+          <nav aria-label="Main">
+            <a href="#analysis">Analyzer</a>
+            <a href="#history">History</a>
+            <a href="#model">Model info</a>
+          </nav>
+          <span className="status" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 12h6l3-9 4 18 3-9h6" fill="none" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+            {modelInfoLoading ? "Loading model" : modelInfo ? "Model online" : "Model info unavailable"}
+          </span>
         </div>
       </header>
 
-      <main className="dashboard">
+      <main>
+        <div className="intro">
+          <div>
+            <h1>News credibility analysis</h1>
+            <p>Paste a headline or article to see how the model classifies it and which words influence the prediction.</p>
+          </div>
+          <img src={news} alt="" />
+        </div>
+
         <AnalyzerForm
           text={text}
           setText={setText}
@@ -293,6 +280,9 @@ function App() {
           onClear={clearAnalysis}
         />
 
+        <div role="status" className="sr-only">
+          {result && `${formatVerdict(result.verdict)}, ${formatPercentage(result.model_probability)} confidence`}
+        </div>
         {result && (
           <PredictionResult
             result={result}
@@ -305,13 +295,6 @@ function App() {
             }
           />
         )}
-
-        <ModelInformation
-          modelInfo={modelInfo}
-          formatPercentage={
-            formatPercentage
-          }
-        />
 
         <AnalysisHistory
           recentAnalyses={recentAnalyses}
@@ -331,29 +314,23 @@ function App() {
           }
         />
 
-        <section className="limitation-note">
-          <strong>
-            Model limitation
-          </strong>
+        <ModelInformation
+          loading={modelInfoLoading}
+          modelInfo={modelInfo}
+          formatPercentage={
+            formatPercentage
+          }
+        />
 
-          <p>
-            This system performs supervised text
-            classification using linguistic
-            patterns learned from labelled data.
-            It does not independently verify
-            claims, inspect external sources, or
-            perform real-time fact checking.
-          </p>
+        <section className="limitation-note">
+          <h3>Model limitations</h3>
+          <p>NewsCred classifies text using language patterns learned from labeled data.
+            It does not verify claims, check external sources or perform real-time fact-checking.</p>
         </section>
       </main>
-
-      <footer className="footer">
-        News Credibility Analysis System
-
-        <span>
-          TF-IDF · Logistic Regression · FastAPI ·
-          React
-        </span>
+      <footer>
+        <strong>NewsCred</strong>
+        <span>TF-IDF &middot; Logistic Regression &middot; FastAPI &middot; React</span>
       </footer>
     </div>
   );

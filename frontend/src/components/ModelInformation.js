@@ -1,17 +1,13 @@
 function ModelInformation({
+  loading,
   modelInfo,
   formatPercentage,
 }) {
   return (
-    <section className="model-card panel">
+    <section id="model">
       <div className="panel-heading model-heading">
         <div>
-          <span className="section-label">
-            Model Information
-          </span>
-
-          <h2>
-            Classification pipeline
+          <h2>Model information
           </h2>
 
           <p>
@@ -25,7 +21,7 @@ function ModelInformation({
         </div>
       </div>
 
-      {modelInfo ? (
+      {loading ? <p role="status">Loading model information…</p> : modelInfo ? (
         <div className="model-grid">
           <ModelMetric
             label="Held-out accuracy"

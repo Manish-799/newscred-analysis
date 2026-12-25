@@ -4,8 +4,13 @@ function PredictionResult({
   formatVerdict,
   getVerdictClass,
 }) {
+  const { fake_indicators, real_indicators } = result.explanation;
+  const largest = Math.max(
+    ...[...fake_indicators, ...real_indicators].map(item => Math.abs(item.contribution))
+  );
+
   return (
-    <section className="results-section">
+    <section className="results-section" aria-label="Analysis result">
       <div className="result-grid">
         <article
           className={`verdict-card panel ${getVerdictClass(
@@ -30,7 +35,7 @@ function PredictionResult({
             </div>
 
             <p>
-              Model probability for the predicted class
+              Model confidence in the predicted class
             </p>
           </div>
 
@@ -87,13 +92,14 @@ function PredictionResult({
             <p>
               Active TF-IDF features are ranked by
               their signed contribution to the
-              Logistic Regression decision score.
+              Logistic Regression decision score. Bar lengths show
+              contribution magnitude relative to the strongest term.
             </p>
           </div>
         </div>
 
         <div className="explanation-grid">
-          <FeatureColumn
+          <FeatureColumn largest={largest}
             title="Fake indicators"
             subtitle="Features pushing toward Fake"
             items={
@@ -102,7 +108,7 @@ function PredictionResult({
             type="fake"
           />
 
-          <FeatureColumn
+          <FeatureColumn largest={largest}
             title="Real indicators"
             subtitle="Features pushing toward Real"
             items={
@@ -178,6 +184,7 @@ function ProbabilityBar({
 }
 
 function FeatureColumn({
+  largest,
   title,
   subtitle,
   items,
@@ -213,6 +220,8 @@ function FeatureColumn({
               key={`${type}-${item.term}`}
             >
               <div className="feature-term">
+                <div aria-hidden="true" className={`feature-bar probability-${type}`}
+                  style={{ width: `${largest ? Math.abs(item.contribution) / largest * 100 : 0}%` }} />
                 <strong>
                   {item.term}
                 </strong>
